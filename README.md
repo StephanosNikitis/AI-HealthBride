@@ -175,17 +175,7 @@ Comprehensive form for patients:
 .badge-low         /* Low priority badge */
 ```
 
-## 🔮 Future Enhancements
 
-- [ ] Backend API integration
-- [ ] Real AI/ML model integration
-- [ ] Authentication & Authorization
-- [ ] Real-time notifications
-- [ ] Video consultation
-- [ ] Prescription management
-- [ ] Analytics dashboard
-- [ ] Mobile app (React Native)
-- [ ] Multi-language support (Hindi, etc.)
 
 ## 📱 Responsive Design
 
@@ -195,20 +185,6 @@ Fully responsive design that works on:
 - Tablet (768px+)
 - Mobile (375px+)
 
-## 🤝 Contributing
-
-This is a prototype/demo project. For production use:
-1. Integrate real backend API
-2. Add authentication
-3. Connect actual AI/ML models
-4. Add data validation
-5. Implement security measures
-6. Add error handling
-7. Setup monitoring & analytics
-
-## 📄 License
-
-This project is open source and available for educational purposes.
 
 ## 👨‍⚕️ Impact
 
