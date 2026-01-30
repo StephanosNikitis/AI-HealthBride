@@ -110,6 +110,6 @@ const doctorSchema = new mongoose.Schema({
         type:Boolean, 
         default:true
     },
-})
+},{timestamps:true})
 
 module.exports = mongoose.model('Doctor', doctorSchema);

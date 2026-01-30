@@ -22,12 +22,16 @@ router.post('/doctor/register',
     async (req,res) => {
         try {
             const exists = await Doctor.findOne({email: req.body.email});
-            if(exists) return res.badRequest("Doctor alredy exists");
+            if(exists) return res.badRequest("Doctor already exists");
             const hashed = await bcrypt.hash(req.body.password,12);
             const doc = await Doctor.create({...req.body, password:hashed});
             const token = signToken(doc._id, 'doctor');
             res.created({token, user: {id:doc._id, type:'doctor'}},'Doctor registered')
         } catch (error) {
+            console.error('Doctor registration error:', error.message, error.stack);
+            if(error.code === 11000) {
+                return res.badRequest("Email already registered");
+            }
             res.serverError('Registration failed', [error.message])
         }
     }
@@ -63,12 +67,16 @@ router.post('/patient/register',
     async (req,res) => {
         try {
             const exists = await Patient.findOne({email: req.body.email});
-            if(exists) return res.badRequest("Patient alredy exists");
+            if(exists) return res.badRequest("Patient already exists");
             const hashed = await bcrypt.hash(req.body.password,12);
             const patient = await Patient.create({...req.body, password:hashed});
             const token = signToken(patient._id, 'patient');
             res.created({token, user: {id:patient._id, type:'patient'}},'Patient registered')
         } catch (error) {
+            console.error('Patient registration error:', error.message, error.stack);
+            if(error.code === 11000) {
+                return res.badRequest("Email already registered");
+            }
             res.serverError('Registration failed', [error.message])
         }
     }

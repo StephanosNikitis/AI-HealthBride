@@ -3,6 +3,7 @@ const Patient = require('../models/Patient');
 const { body } = require('express-validator');
 const { authenticate, requireRole } = require('../middlewares/auth');
 const validate = require('../middlewares/validate');
+const { computeAgeFromDOB } = require('../utils/date');
 
 const router = express.Router();
 
@@ -41,7 +42,7 @@ router.put("/onboarding/update", authenticate, requireRole("patient"), [
          const updated = {...req.body};
 
          if(updated.dob){
-            updated.age = computeAgeFromDob(updated.dob)
+            updated.age = computeAgeFromDOB(updated.dob)
          }
          delete updated.password;
          updated.isVerified = true; //Mark profile as verified on update

@@ -31,7 +31,7 @@ const medicalHistorySchema = new mongoose.Schema({
     },
 },{_id:false})
 
-const pateintSchema = new mongoose.Schema({
+const patientSchema = new mongoose.Schema({
     name: {
         type:String, 
         required:true
@@ -81,12 +81,11 @@ const pateintSchema = new mongoose.Schema({
     },
 },{timestamps:true});
 
-pateintSchema.pre('save', function(next){
-    if(this.dob && this.isModified('dob')){
+patientSchema.pre('save', function() {
+    if(this.dob && this.isModified('dob')) {
         this.age = computeAgeFromDOB(this.dob);
     }
-    next ();
 })
 
 
-module.exports = mongoose.model('Patient', pateintSchema);
+module.exports = mongoose.model('Patient', patientSchema);
